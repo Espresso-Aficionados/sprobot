@@ -294,9 +294,22 @@ go build ./... && go vet ./... && go test -race ./...   # what CI runs, plus a g
 - Match the surrounding code's comment density and naming. Don't add
   boilerplate.
 
+- **Mod-log file links are bearer links, on purpose.** The viewer for
+  `sprobot.FileKindMod` files (`/files/{kind}/{guildID}/{name}/view` in
+  `cmd/sprobot-web`) has no Discord login and no role check: the link's random
+  name is the credential, because moderators share these links outside
+  Discord. Do not add authentication to it. Keep what protects a link:
+  `Cache-Control: no-store`, `X-Robots-Tag: noindex, nofollow`,
+  `Referrer-Policy: no-referrer`, and the short-lived presigned URL the page
+  loads the file from.
+
 ## Pull requests
 
-- Branch off an up-to-date `origin/main`. PRs are squash-merged.
+- Make every change on a git worktree branched from an up-to-date `origin/main`,
+  never by switching branches or committing in the main checkout, which stays
+  on a clean `main`. Agents put worktrees under `.claude/worktrees/<name>`
+  (`.claude/` is gitignored). Fetch first: local `main` is often behind.
+- PRs are squash-merged.
 - PR body: **What** (the change), **Why** (the reason), **Testing** (how it was
   verified). Keep it short, and don't walk through the code file by file.
 - State plainly what was **not** verified (for example "not exercised in a live
@@ -356,6 +369,9 @@ Every change that touches intents or user data must, **in the same PR**:
 - update [`PRIVACY.md`](PRIVACY.md) if what is collected, why, for how long, or
   who processes it has changed. That includes its "Moderator-private data"
   section (mod-log records, saved attachments, the in-memory user-to-thread
-  index) and what the starboard reposts;
+  index) and what the starboard reposts. Backup copies of data the bots
+  already hold (the host's access-gated, encrypted backups) are
+  infrastructure, not a new retention or processor: they need no change
+  there;
 - when dropping an intent, plan the rollout: deploy first, **then** turn the
   portal toggle off.
