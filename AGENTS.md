@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 Guidance for agents and new contributors working in this repo. The
 [README](README.md) covers user-facing commands and environment variables. This
@@ -294,9 +294,22 @@ go build ./... && go vet ./... && go test -race ./...   # what CI runs, plus a g
 - Match the surrounding code's comment density and naming. Don't add
   boilerplate.
 
+- **Mod-log file links are bearer links, on purpose.** The viewer for
+  `sprobot.FileKindMod` files (`/files/{kind}/{guildID}/{name}/view` in
+  `cmd/sprobot-web`) has no Discord login and no role check: the link's random
+  name is the credential, because moderators share these links outside
+  Discord. Do not add authentication to it. Keep what protects a link:
+  `Cache-Control: no-store`, `X-Robots-Tag: noindex, nofollow`,
+  `Referrer-Policy: no-referrer`, and the short-lived presigned URL the page
+  loads the file from.
+
 ## Pull requests
 
-- Branch off an up-to-date `origin/main`. PRs are squash-merged.
+- Make every change on a git worktree branched from an up-to-date `origin/main`,
+  never by switching branches or committing in the main checkout, which stays
+  on a clean `main`. Agents put worktrees under `.claude/worktrees/<name>`
+  (`.claude/` is gitignored). Fetch first: local `main` is often behind.
+- PRs are squash-merged.
 - PR body: **What** (the change), **Why** (the reason), **Testing** (how it was
   verified). Keep it short, and don't walk through the code file by file.
 - State plainly what was **not** verified (for example "not exercised in a live
@@ -356,6 +369,43 @@ Every change that touches intents or user data must, **in the same PR**:
 - update [`PRIVACY.md`](PRIVACY.md) if what is collected, why, for how long, or
   who processes it has changed. That includes its "Moderator-private data"
   section (mod-log records, saved attachments, the in-memory user-to-thread
-  index) and what the starboard reposts;
+  index) and what the starboard reposts. Backup copies of data the bots
+  already hold (the host's access-gated, encrypted backups) are
+  infrastructure, not a new retention or processor: they need no change
+  there;
 - when dropping an intent, plan the rollout: deploy first, **then** turn the
   portal toggle off.
+
+## Code Review Rules
+
+For whoever reviews a change here: Codex on a pull request, `codex-review`
+before a push, or a person. The rest of this file is context for a review
+too.
+
+- **Findings only.** Do not change code, push commits or open pull requests.
+- **Correctness first.** Wrong behaviour, an unhandled failure path, a race,
+  a change that does not do what its description says. Style belongs to the
+  linters.
+- **Read past the diff:** the callers of what changed, the tests that cover
+  it and the docs that describe it. A doc the change leaves wrong is a
+  finding.
+- **Check what the change assumes about an external API, tool or
+  dependency** against its documentation or source, and say when you could
+  not.
+- **A behaviour change needs a test that fails without it.** Say when there
+  is none.
+- **What this file calls deliberate is not a defect.** If the decision
+  itself looks wrong, raise it as a question.
+
+### Dependabot pull requests
+
+Addressed to Codex's review on GitHub, and to nobody else.
+
+- Do not review a pull request that Dependabot opened: author
+  `dependabot[bot]`, branch `dependabot/...`. The dependency gate
+  (`sadbox/dep-review`, called from `.github/workflows/dep-review.yaml`)
+  reads those updates and decides on them. Report no findings, and say in
+  one line that the pull request is left to the gate.
+- This goes by who opened the pull request, not by what it changes. A
+  dependency update that a person or another agent opened is reviewed like
+  any other change. If you cannot tell who opened it, review it.
