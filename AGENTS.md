@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 Guidance for agents and new contributors working in this repo. The
 [README](README.md) covers user-facing commands and environment variables. This

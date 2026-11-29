@@ -84,4 +84,4 @@ reports sticky files that no sticky refers to.
 Any change that reads another user's message content, embeds or attachments,
 whether from gateway events or REST, would put Message Content back on
 stickybot. Use the context-menu resolved target instead. If that is truly
-impossible, get explicit maintainer approval first (see `CLAUDE.md`).
+impossible, get explicit maintainer approval first (see `AGENTS.md`).

@@ -105,6 +105,6 @@ instead of sitting offline silently.
 
 ## Rules for changes
 
-The repo's [`CLAUDE.md`](../../CLAUDE.md) lists which changes need explicit
+The repo's [`AGENTS.md`](../../AGENTS.md) lists which changes need explicit
 maintainer approval because they affect this review. Keep both files in sync
 when a dependency is added or removed.
