@@ -396,16 +396,3 @@ too.
   is none.
 - **What this file calls deliberate is not a defect.** If the decision
   itself looks wrong, raise it as a question.
-
-### Dependabot pull requests
-
-Addressed to Codex's review on GitHub, and to nobody else.
-
-- Do not review a pull request that Dependabot opened: author
-  `dependabot[bot]`, branch `dependabot/...`. The dependency gate
-  (`sadbox/dep-review`, called from `.github/workflows/dep-review.yaml`)
-  reads those updates and decides on them. Report no findings, and say in
-  one line that the pull request is left to the gate.
-- This goes by who opened the pull request, not by what it changes. A
-  dependency update that a person or another agent opened is reviewed like
-  any other change. If you cannot tell who opened it, review it.
