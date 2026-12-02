@@ -44,9 +44,3 @@ updates:
       interval: "daily"
     cooldown:
       default-days: 3
-    groups:
-      # Collapse the routine minor/patch action bumps into one PR.
-      actions:
-        update-types:
-          - "minor"
-          - "patch"
