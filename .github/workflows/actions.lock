@@ -3,6 +3,7 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/dep-review-look-again.yaml': []
     '.github/workflows/dep-review-trigger.yaml': []
     '.github/workflows/dep-review.yaml': []
     '.github/workflows/depcheck.yaml':
