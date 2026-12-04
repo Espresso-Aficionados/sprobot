@@ -1,0 +1,66 @@
+# The Dependabot merge gate's second workflow (sadbox/dep-review,
+# examples/dep-review-look-again.yaml), with dep-review.yaml's pin and
+# values. It needs nothing dep-review.yaml does not have.
+#
+# Each run does what a manual dispatch of dep-review.yaml does: it
+# evaluates again the PRs the gate left waiting, and asks no model.
+# Without this file only the scheduled run does that, and GitHub may start
+# a scheduled run many hours late.
+name: dep-review-look-again
+
+on:
+  # When a workflow finishes on one of Dependabot's branches: a merge
+  # GitHub refused while required checks ran lands minutes after the last
+  # of them passes. Name the workflows that run the repository's required
+  # checks, each by its full name. A pattern (`*`) would also match this
+  # workflow and dep-review, and start runs in a loop. A required check
+  # that none of these workflows runs starts nothing when it turns green.
+  #
+  # zizmor reports every workflow_run trigger. This one is the gate's, as
+  # dep-review.yaml's is: nothing of a pull request is run, and here not
+  # even the event's payload is read.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: ["Dependency Review", lint, test]
+    types: [completed]
+    branches: ["dependabot/**"]
+  # When the default branch moves: a PR whose age was reached since the
+  # last run is decided now. It merges, or, where the push changed one of
+  # its files, it is held and Dependabot asked to rebase it.
+  push:
+    branches: [main]
+
+permissions: {}
+
+# One run at a time and one waiting behind it. Every run looks at every
+# waiting PR, so a newer run takes the place of the one that waits and
+# nothing is missed. The group is this workflow's own: in dep-review.yaml's
+# a run of this one could displace a scheduled run that waits, which is
+# the run that asks the model again.
+concurrency:
+  group: dep-review-look-again
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    uses: sadbox/dep-review/.github/workflows/gate.yml@044e962c0fe0496c18732973c98afa015c2e4df3 # v0.4.0
+    # As in dep-review.yaml. GitHub holds every job of the gate to these,
+    # the two review jobs included, which do not run here.
+    permissions:
+      contents: read
+      pull-requests: read
+      id-token: write
+    # Only the gate's own secrets; never `secrets: inherit`.
+    secrets:
+      DEP_REVIEW_APP_KEY: ${{ secrets.DEP_REVIEW_APP_KEY }}
+      PUSHOVER_APP_TOKEN: ${{ secrets.PUSHOVER_APP_TOKEN }}
+      PUSHOVER_USER_KEY: ${{ secrets.PUSHOVER_USER_KEY }}
+      DEP_REVIEW_REBASE_TOKEN: ${{ secrets.DEP_REVIEW_REBASE_TOKEN }}
+    with:
+      # What makes this a look-again run. Never set it in dep-review.yaml:
+      # no pull request would get a run of its own there.
+      look_again: true
+      app_slug: sep-review
+      anthropic_federation_rule_id: fdrl_012wV5ykPZk8GgpufmkZUJft
+      anthropic_organization_id: e5c4105d-c8e0-46bb-8e22-e172c5526e4e
+      anthropic_workspace_id: wrkspc_01L9rZApihjXPgpNmmtrPb1A
+      anthropic_service_account_id: svac_01GthwZKH3KkYC9pTBvrkGh3
