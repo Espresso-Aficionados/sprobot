@@ -42,7 +42,7 @@ concurrency:
 
 jobs:
   gate:
-    uses: sadbox/dep-review/.github/workflows/gate.yml@044e962c0fe0496c18732973c98afa015c2e4df3 # v0.4.0
+    uses: sadbox/dep-review/.github/workflows/gate.yml@364879bb38cc17fcb736376f1e76fef3c25763e3 # v0.4.1
     # As in dep-review.yaml. GitHub holds every job of the gate to these,
     # the two review jobs included, which do not run here.
     permissions:
