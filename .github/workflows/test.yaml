@@ -25,7 +25,7 @@ jobs:
   # Go and the sources in its WORKDIR), natively on linux/amd64 and
   # linux/arm64. golangci-lint uses sadbox/ci's default configuration.
   go:
-    uses: sadbox/ci/.github/workflows/go.yml@684ed7e7cd45790b64f189b4bce005caa79a0d09 # v0.8.0
+    uses: sadbox/ci/.github/workflows/go.yml@7b788dd697e1f5b2ac582cd9e866e9be9eefc098 # v0.8.1
     permissions:
       contents: read
 
