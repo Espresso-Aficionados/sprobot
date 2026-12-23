@@ -1,4 +1,3 @@
-| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_RESOURCE_ATTRIBUTES`, other `OTEL_*` | OpenTelemetry metrics and traces over OTLP/HTTP (optional; the bots and sprobot-web, not `s3-orphans` or `-check-state`). Read by the OpenTelemetry SDK, not checked at startup; unset means no export. A bad value turns telemetry off with a warning, never the program. |
 # sprobot
 [![publish](https://github.com/Espresso-Aficionados/sprobot/actions/workflows/publish.yaml/badge.svg?branch=main)](https://github.com/Espresso-Aficionados/sprobot/actions/workflows/publish.yaml)
 
@@ -139,6 +138,7 @@ See `config/example.env` for the full list. Each program checks its whole enviro
 | `EGRESS_FETCH_GATEWAY` | The bots only, optional: the egress proxy's fetch gateway (plain `http://host:port`). When set, images from user-supplied URLs (profile and shortcut images) are fetched by the gateway, not by the bot. Unset: the bot fetches them itself |
 | `GATEWAY_SESSION_DIR` | The bots only, optional: an absolute directory where a stopping bot hands its gateway session to the next process, which resumes it, so events sent during a restart are replayed rather than lost (`pkg/botutil/session.go`). Unset (dev): every start identifies, as before |
 | `PORT` | Web server port (default 8080; the prod `sprobot-web` image sets `PORT=9001`) |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_RESOURCE_ATTRIBUTES`, other `OTEL_*` | OpenTelemetry metrics and traces over OTLP/HTTP (optional; the bots and sprobot-web, not `s3-orphans` or `-check-state`). Read by the OpenTelemetry SDK, not checked at startup; unset means no export. A bad value turns telemetry off with a warning, never the program. |
 
 ## Deployment
 
