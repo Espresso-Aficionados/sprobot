@@ -115,7 +115,7 @@ go build ./... && go vet ./... && go test -race ./...   # what CI runs, plus a g
   sprobot's `/sprobot-cache` is `/var/lib/sprobot` on the host, owned by
   65532. A change must work with the unit as it is: its `HealthCmd`, its
   mounts, its environment.
-- The Dockerfile builder is pinned to `golang:1.27.4` (tag and digest). The
+- The Dockerfile builder is pinned to `golang:1.27.5` (tag and digest). The
   `go` directive in `go.mod` is `1.26.0`.
 - `github.com/gorilla/websocket` (disgo's gateway) is pinned to an untagged
   commit, `v1.5.4-0.20240701034025-d67f41855da4`, for GO-2026-6278 (its
