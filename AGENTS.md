@@ -309,6 +309,9 @@ go build ./... && go vet ./... && go test -race ./...   # what CI runs, plus a g
   never by switching branches or committing in the main checkout, which stays
   on a clean `main`. Agents put worktrees under `.claude/worktrees/<name>`
   (`.claude/` is gitignored). Fetch first: local `main` is often behind.
+- Read the full `git diff` before committing, docs included: `--stat` does not
+  show a line that landed in the wrong place. Edit files with an exact-match
+  tool that fails when the text isn't found, not a `perl`/`sed` regex.
 - PRs are squash-merged.
 - PR body: **What** (the change), **Why** (the reason), **Testing** (how it was
   verified). Keep it short, and don't walk through the code file by file.
